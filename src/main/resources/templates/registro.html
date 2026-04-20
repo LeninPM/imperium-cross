@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Imperium Cross</title>
+
+    <link rel="stylesheet" th:href="@{/css/navbar-public.css}">
+    <link rel="stylesheet" th:href="@{/css/registro.css}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body class="registro-page">
+
+<th:block th:insert="~{fragments/_public-layout :: navbar-public}"></th:block>
+
+<div class="registro-bg"></div>
+
+<div class="registro-container">
+
+    <div class="registro-box">
+
+        <h2 class="registro-title text-danger">Crear cuenta</h2>
+        <p class="registro-subtitle">
+            Únete a <strong>Imperium Cross</strong> y empieza tu transformación
+        </p>
+
+        <form th:action="@{/registro}" th:object="${usuario}" method="post" novalidate>
+
+            <div th:if="${#fields.hasErrors()}" class="registro-alert">
+                Corrige los errores antes de continuar.
+            </div>
+
+            <h5 class="section-label">Datos personales</h5>
+
+            <div class="input-group-imperium">
+                <select th:field="*{persona.tipoDoc}">
+                    <option value="" disabled selected>Seleccionar...</option>
+                    <option value="DNI">DNI</option>
+                    <option value="CEX">Carnet de Extranjería</option>
+                </select>
+                <label>Tipo de documento</label>
+                <span class="underline"></span>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="text" th:field="*{persona.documento}" placeholder=" " />
+                <label>Número de documento</label>
+                <span class="underline"></span>
+
+                <div th:if="${errorDni}" class="text-danger small mt-1">
+                    <span th:text="${errorDni}"></span>
+                </div>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="text" th:field="*{persona.nombre}" placeholder=" " />
+                <label>Nombre</label>
+                <span class="underline"></span>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="text" th:field="*{persona.apellidoP}" placeholder=" " />
+                <label>Apellido paterno</label>
+                <span class="underline"></span>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="text" th:field="*{persona.apellidoM}" placeholder=" " />
+                <label>Apellido materno</label>
+                <span class="underline"></span>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="text" th:field="*{persona.telefono}" placeholder=" " />
+                <label>Teléfono</label>
+                <span class="underline"></span>
+            </div>
+
+            <h5 class="section-label">Datos de cuenta</h5>
+
+            <div class="input-group-imperium">
+                <input type="email" th:field="*{correo}" placeholder=" " />
+                <label>Correo electrónico</label>
+                <span class="underline"></span>
+
+                <div th:if="${errorCorreo}" class="text-danger small mt-1">
+                    <span th:text="${errorCorreo}"></span>
+                </div>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="password" th:field="*{contrasena}" id="contrasena" placeholder=" " />
+                <label>Contraseña</label>
+                <span class="underline"></span>
+
+                <button type="button" class="eye-btn" onclick="togglePassword('contrasena')">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <div class="input-group-imperium">
+                <input type="password" th:field="*{confirmarContrasena}" id="confirmarContrasena" placeholder=" " />
+                <label>Confirmar contraseña</label>
+                <span class="underline"></span>
+
+                <button type="button" class="eye-btn" onclick="togglePassword('confirmarContrasena')">
+                    <i class="fa-solid fa-eye"></i>
+                </button>
+            </div>
+
+            <div th:if="${errorPassword}" class="text-danger small mt-1">
+                <span th:text="${errorPassword}"></span>
+            </div>
+
+            <div class="form-check mt-3">
+                <input class="form-check-input" type="checkbox" required>
+                <label class="form-check-label text-light small">
+                    Acepto los <a href="#" class="text-danger">términos y condiciones</a>.
+                </label>
+            </div>
+
+            <button class="btn-imperium mt-4">Registrarme</button>
+
+            <p class="goto-login mt-3 text-center">
+                ¿Ya tienes una cuenta?
+                <a th:href="@{/login}">Inicia sesión</a>
+            </p>
+
+        </form>
+    </div>
+
+    <div class="registro-logo-wrapper">
+        <img th:src="@{/img/cara supay der blanco line.png}" class="registro-logo">
+    </div>
+
+</div>
+
+<!-- MODAL DE ALERTA IMPERIUM -->
+<div id="alertModal" class="alert-modal">
+    <div class="alert-box">
+        <h4 class="alert-title">⚠️ Advertencia</h4>
+        <p id="alertMessage">Mensaje aquí</p>
+        <button class="alert-btn" onclick="closeAlert()">Entendido</button>
+    </div>
+</div>
+
+<script>
+
+    /* ================================
+       🔥 TOGGLE PASSWORD (YA LO TENÍAS)
+    ================================== */
+    function togglePassword(id) {
+        const input = document.getElementById(id);
+        const icon = input.parentElement.querySelector("i");
+
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            input.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
+
+
+    /* ======================================
+       🔥 MODAL DE ALERTA (ABRIR + CERRAR)
+    ====================================== */
+    function showAlert(message) {
+        document.getElementById("alertMessage").textContent = message;
+        document.getElementById("alertModal").style.display = "flex";
+    }
+
+    function closeAlert() {
+        document.getElementById("alertModal").style.display = "none";
+    }
+
+
+    /* ==========================================
+       🔥 VALIDACIÓN COMPLETA DEL FORMULARIO
+    =========================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", function (e) {
+
+            const tipoDoc = document.querySelector("[name='persona.tipoDoc']");
+            const documento = document.querySelector("[name='persona.documento']");
+            const nombre = document.querySelector("[name='persona.nombre']");
+            const apellidoP = document.querySelector("[name='persona.apellidoP']");
+            const apellidoM = document.querySelector("[name='persona.apellidoM']");
+            const telefono = document.querySelector("[name='persona.telefono']");
+            const correo = document.querySelector("[name='correo']");
+            const pass = document.getElementById("contrasena");
+            const pass2 = document.getElementById("confirmarContrasena");
+            const terminos = document.querySelector(".form-check-input");
+
+            // Lista de validación
+            const campos = [
+                {campo: tipoDoc, msg: "Selecciona un tipo de documento."},
+                {campo: documento, msg: "Ingresa tu número de documento."},
+                {campo: nombre, msg: "El nombre es obligatorio."},
+                {campo: apellidoP, msg: "El apellido paterno es obligatorio."},
+                {campo: apellidoM, msg: "El apellido materno es obligatorio."},
+                {campo: telefono, msg: "Ingresa tu número de teléfono."},
+                {campo: correo, msg: "Ingresa tu correo electrónico."},
+                {campo: pass, msg: "Debes ingresar una contraseña."},
+                {campo: pass2, msg: "Debes confirmar tu contraseña."}
+            ];
+
+            // Validación de campos vacíos
+            for (let c of campos) {
+                if (!c.campo.value || c.campo.value.trim() === "") {
+                    e.preventDefault();
+                    showAlert(c.msg);
+                    return;
+                }
+            }
+
+            // Validación de contraseñas
+            if (pass.value !== pass2.value) {
+                e.preventDefault();
+                showAlert("Las contraseñas no coinciden.");
+                return;
+            }
+
+            // Validación de términos
+            if (!terminos.checked) {
+                e.preventDefault();
+                showAlert("Debes aceptar los términos y condiciones para continuar.");
+                return;
+            }
+
+        });
+
+    });
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

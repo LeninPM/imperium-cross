@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <body>
+
+    <th:block th:fragment="sidebar">
+
+        <aside class="dashboard-sidebar" id="adminSidebar">
+
+            <div class="sidebar-header d-flex justify-content-between align-items-center mb-3">
+                <span class="sidebar-badge">ADMIN</span>
+
+                <button class="sidebar-toggle-btn" id="btnToggleSidebar">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="#" data-url="/admin/dashboard" class="sidebar-link load-section active">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="#" data-url="/admin/clases/view" class="sidebar-link load-section">
+                    <i class="fa-solid fa-dumbbell"></i>
+                    <span>Clases</span>
+                </a>
+
+                <a href="#" data-url="/admin/usuarios" class="sidebar-link load-section">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Usuarios</span>
+                </a>
+
+                <a href="#" data-url="/admin/productos" class="sidebar-link load-section">
+                    <i class="fa-solid fa-box"></i>
+                    <span>Productos</span>
+                </a>
+
+                <a href="#" data-url="/admin/promociones" class="sidebar-link load-section">
+                    <i class="fa-solid fa-tags"></i>
+                    <span>Promociones</span>
+                </a>
+
+                <a href="#" data-url="/admin/pedidos" class="sidebar-link load-section">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span>Pedidos</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer mt-auto pt-3">
+
+                <div class="sidebar-separator"></div>
+
+                <a href="/" class="sidebar-link mt-2 no-ajax">
+                    <i class="fa-solid fa-house-chimney"></i>
+                    <span>Inicio</span>
+                </a>
+
+                <a th:href="@{/logout}" class="sidebar-link logout mt-2">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Cerrar sesión</span>
+                </a>
+
+            </div>
+
+        </aside>
+
+    </th:block>
+
+</body>
+</html>
