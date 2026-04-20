@@ -105,11 +105,11 @@ public class AuthController {
             return "registro";
         }
 
-        Roles rolCliente = rolRepository.findByNombreRol("CLIENTE");
-        if (rolCliente == null) {
-            rolCliente = new Roles("CLIENTE");
-            rolRepository.save(rolCliente);
-        }
+        Roles rolCliente = rolRepository.findByNombreRol("CLIENTE").orElseGet(() -> {
+            Roles newRol = new Roles("CLIENTE");
+            rolRepository.save(newRol);
+            return newRol;
+        });
         usuario.setRol(rolCliente);
 
         // Guardar contraseña cifrada

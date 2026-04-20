@@ -4,7 +4,9 @@ import com.mycompany.imperiumcross.model.Roles;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.util.Optional;
+
 @Repository
 public interface RolRepository extends JpaRepository<Roles, Integer> {
-    Roles findByNombreRol(String nombreRol);
+    Optional<Roles> findByNombreRol(String nombreRol);
 }

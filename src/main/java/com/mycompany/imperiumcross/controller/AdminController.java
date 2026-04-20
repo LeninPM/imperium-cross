@@ -152,10 +152,11 @@ public class AdminController {
             per.setTelefono(datos.get("telefono"));
             personaService.guardar(per);
 
-            Roles rol = rolRepository.findByNombreRol(datos.get("rol"));
-            if (rol == null) {
+            Optional<Roles> rolOpt = rolRepository.findByNombreRol(datos.get("rol"));
+            if (rolOpt.isEmpty()) {
                 return "ERROR";
             }
+            Roles rol = rolOpt.get();
             usu.setRol(rol);
 
             usu.setCorreo(datos.get("correo"));
